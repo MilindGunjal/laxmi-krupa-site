@@ -28,16 +28,8 @@ nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--sf);bor
 nav button{flex:1;border:0;border-radius:0;background:none;font-size:13px;padding:10px 2px}
 nav button.on{color:var(--ac);font-weight:700}
 .er{color:var(--bad);margin:0}.mu{color:var(--mu);font-size:13px}.ok{color:var(--ok)}.bad{color:var(--bad)}
-.stg{position:relative;height:540px;perspective:calc(var(--u,9px)*120);touch-action:pan-y;overflow:hidden;user-select:none;--u:9px}
-.cam,.bld,.gf{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
-.gf{transition:opacity .35s,visibility 0s}.gf.hid{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility 0s .35s}
-.fp{position:absolute;left:calc(var(--u)*-15);top:calc(var(--u)*-11.5);width:calc(var(--u)*30);height:calc(var(--u)*23);transform:rotateX(90deg)}.fp svg{width:100%;height:100%;display:block;overflow:visible}
-.sf{position:absolute;top:0;height:calc(var(--u)*.9);background:#b48a63;overflow:hidden}
-.sf.fr{left:calc(var(--u)*-15);width:calc(var(--u)*30);background:#c9a57e;transform:translateZ(calc(var(--u)*11.5))}
-.sf.bk{left:calc(var(--u)*-15);width:calc(var(--u)*30);transform:rotateY(180deg) translateZ(calc(var(--u)*11.5))}
-.sf.lf{left:calc(var(--u)*-11.5);width:calc(var(--u)*23);transform:rotateY(-90deg) translateZ(calc(var(--u)*15))}
-.sf.rt{left:calc(var(--u)*-11.5);width:calc(var(--u)*23);transform:rotateY(90deg) translateZ(calc(var(--u)*15))}
-.sf span{display:block;font-size:calc(var(--u)*.6);line-height:calc(var(--u)*.9);padding-left:calc(var(--u)*.4);font-weight:700;color:#4a2c10;white-space:nowrap}
+.stg{position:relative;height:540px;touch-action:pan-y;overflow:hidden;user-select:none}.stg svg{display:block}
+.gf{transition:opacity .35s}.gf.hid{opacity:0;pointer-events:none}.slb{fill:#b48a63;stroke:#8a6540;stroke-width:.06;pointer-events:none}.flb{font-size:1.5px;font-weight:700;fill:#c2410c}
 .pfl{fill:var(--sf);stroke:var(--tx);stroke-width:.28}.phm{fill:var(--ln);stroke:var(--mu);stroke-width:.2}.pht{font-size:3px}.pst{stroke:var(--mu);stroke-width:.2}
 .hb{fill:var(--ln)}.hl2{stroke:var(--mu);stroke-width:.18;opacity:.55}.gl{fill:none;stroke:var(--ln);stroke-width:.05}
 .prm{fill:var(--bg);stroke:var(--mu);stroke-width:.22}.rmg{cursor:pointer}.rmg.zr .prm{stroke:var(--ac);stroke-width:.45}
@@ -127,7 +119,7 @@ function post(){
 const FL5=["Ground","Half","First","Second","Third"],DFL={"1":1,"2":0,"3":0,"4":3,"5":3,"6":3,"7":4,"8":4,"9":4};
 const FLT=[FL5,["भूतल","आधी मंज़िल","पहली मंज़िल","दूसरी मंज़िल","तीसरी मंज़िल"],["तळमजला","अर्धा मजला","पहिला मजला","दुसरा मजला","तिसरा मजला"]];
 const FD=r=>FLT[LI][DFL[r]];
-const GAP=10.5,LPW=30,LPH=23;
+const GAP=17,LPW=30,LPH=23;
 const LY=[
  {st:[0,0,16,7],R:{"2":{b:[20,0,10,23],p:[["h",3,9.5,7]],s:[[7.3,.2,0],[3.8,6.5,1],[3.8,10,1],[7.3,12.5,0]]},"3":{b:[0,7,16,16],p:[["h",0,9.38,8.5]],s:[[13.3,.2,0],[5,.2,1],[.2,.2,2],[.2,6.5,1],[.2,9.8,0],[3,13.3,3]]}},B:[["2",23,20,7,3],["3",13,16,3,7],["2",10,16,3,7]]},
  {st:[0,0,16,7],R:{"1":{b:[20,0,10,23],p:[["h",3,10,7]],s:[[7.3,.2,0],[3.8,7,1],[3.8,10.5,1],[3.8,15,1]]}},B:[["1",23,20,7,3]]},
@@ -135,7 +127,7 @@ const LY=[
  {st:[0,0,14,7],R:{"4":{b:[17,0,13,10],p:[],s:[[6.8,.2,1],[10.3,3,0],[4,7,1]]},"5":{b:[17,10,13,13],p:[],s:[[6.8,.2,1],[10.3,3,0],[6.8,10,1]]},"6":{b:[0,7,14,16],p:[],s:[[.2,.2,1],[.2,3,0],[.2,9.8,0],[3,13.3,1]]}},B:[["4",14,16,3,7],["5",17,16,3,7],["6",11,16,3,7]]},
  {st:[0,0,14,7],R:{"7":{b:[17,0,13,10],p:[],s:[[.2,.2,1],[10.3,.2,0],[6.8,7.3,1]]},"8":{b:[17,10,13,13],p:[],s:[[10.3,.2,0],[3,10.3,3],[.2,6.8,0]]},"9":{b:[0,7,14,16],p:[],s:[[.2,.2,0],[3,.2,1],[11.3,.2,0],[7.8,13.3,1]]}},B:[["7",14,16,3,7],["8",27,16,3,7],["9",0,16,3,7]]}
 ];
-let VW={u:0,rx:-42,ry:-28,fx:0,fy:0,fz:0},ZF=null,anim=0,svgN=0;
+let VW={u:0,rx:-42,ry:-28,fx:0,fh:2*GAP-3,fz:0},ZF=null,anim=0,svgN=0;
 const bdim=o=>o%2?[6,2.5]:[2.5,6];
 function bedG(f,r,b,big){const F=LY[f],rm=F.R[r],s=rm.s[b],x=taken(r,b),c=!x?"v":x.st=="pending"?"p":"o",[w,h]=bdim(s[2]),ax=rm.b[0]+s[0],ay=rm.b[1]+s[1],o=s[2];
  const on=MM.ld&&x?`sx('${x.id}')`:MM.pick&&!x?`pk('${r}',${b})`:"";
@@ -151,7 +143,7 @@ function lblPos(F,r,w){const rm=F.R[r],[bx,by,bw,bh]=rm.b,h=1.5,o=[];
  for(let y=by+.3;y<=by+bh-h-.2;y+=.5)for(let x=bx+.3;x<=bx+bw-w-.2;x+=.5)if(!o.some(q=>x<q[0]+q[2]&&q[0]<x+w&&y<q[1]+q[3]&&q[1]<y+h))return[x,y];
  return[bx+.3,by+.3]}
 function floorSvg(fi,o){o=o||{};const F=LY[fi],id="p"+(++svgN),big=o.flat,vb=o.vb||[-.3,-.3,LPW+.6,LPH+.6];
- let s=`<svg viewBox="${vb.join(" ")}" ${o.cls?`class="${o.cls}"`:""} xmlns="http://www.w3.org/2000/svg"><defs><pattern id="${id}h" width=".9" height=".9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".9" height=".9" class=hb /><line x1="0" y1="0" x2="0" y2=".9" class=hl2 /></pattern>`+(o.grid?`<pattern id="${id}g" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" class=gl /></pattern>`:"")+`</defs>`;
+ let s=(o.g?`<g>`:`<svg viewBox="${vb.join(" ")}" ${o.cls?`class="${o.cls}"`:""} xmlns="http://www.w3.org/2000/svg">`)+`<defs><pattern id="${id}h" width=".9" height=".9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".9" height=".9" class=hb /><line x1="0" y1="0" x2="0" y2=".9" class=hl2 /></pattern>`+(o.grid?`<pattern id="${id}g" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" class=gl /></pattern>`:"")+`</defs>`;
  if(!o.only){s+=`<rect class=pfl x="0" y="0" width="${LPW}" height="${LPH}"/>`;
   if(F.home){s+=`<polygon class=phm points="0,7 14,7 14,0 30,0 30,23 0,23"/><text class=pht x="15" y="14.6" text-anchor="middle">🏠</text><text class=plb x="15" y="17.4" text-anchor="middle" style="font-size:1.25px">${e(t("landres"))}</text>`}
   s+=`<rect x="${F.st[0]}" y="${F.st[1]}" width="${F.st[2]}" height="${F.st[3]}" fill="url(#${id}h)" class=pst /><text class=plb x="${F.st[0]+F.st[2]/2}" y="${F.st[1]+F.st[3]/2+.4}" text-anchor="middle" style="font-size:1.1px">${LI==1?"सीढ़ियाँ":LI==2?"जिना":"Stairs"}</text>`}
@@ -164,27 +156,29 @@ function floorSvg(fi,o){o=o||{};const F=LY[fi],id="p"+(++svgN),big=o.flat,vb=o.v
   s+=`<text class=plb x="${lp[0]}" y="${lp[1]+1.1}" style="font-size:1.05px">${e(lt)}</text></g>`});
  if(!o.only)F.B.forEach(q=>{s+=bathG(q)});
  if(big){const[bx,by,bw,bh]=F.R[o.only].b;s+=`<text class=pdm x="${bx+bw/2}" y="${by-.55}" text-anchor="middle">${bw} ft</text><text class=pdm transform="translate(${bx-.55} ${by+bh/2}) rotate(-90)" text-anchor="middle">${bh} ft</text>`}
- return s+`</svg>`}
+ return s+(o.g?`</g>`:`</svg>`)}
 function bathG(q){const[r,x,y,w,h]=q,tl=LI==1?"बाथ":LI==2?"बाथ":"Bath";return`<g class=pbt><rect x="${x}" y="${y}" width="${w}" height="${h}" rx=".2"/><text x="${x+w/2}" y="${y+h/2-.1}" text-anchor="middle" style="font-size:.85px">${tl}</text>${MM.ld?`<text x="${x+w/2}" y="${y+h/2+1}" text-anchor="middle" style="font-size:.85px">${r}</text>`:""}</g>`}
 function floors3(){let g="";for(let f=0;f<5;f++){const n=Object.keys(LY[f].R).reduce((a,r)=>a+R.find(q=>q[0]==r)[2],0);
- g+=`<div class="gf${ZF!==null&&ZF!==f?" hid":""}" data-f="${f}" style="transform:translateY(calc(var(--u)*${(2-f)*GAP}))"><div class=fp>${floorSvg(f,{cls:"f3"})}</div><div class="sf fr"><span>${FLT[LI][f]}${LY[f].home?"":" · "+n+" "+T2("beds")}</span></div><div class="sf bk"></div><div class="sf lf"></div><div class="sf rt"></div></div>`}return g}
+ g+=`<g class="gf${ZF!==null&&ZF!==f?" hid":""}" data-f="${f}"><g class=sl>${[0,1,2,3,4,5].map(()=>`<rect class=slb x="-.15" y="-.15" width="30.3" height="23.3"/>`).join("")}</g><g class=pl>${floorSvg(f,{g:1})}<text class=flb x="0" y="25.4">${e(FLT[LI][f])}${LY[f].home?"":" · "+n+" "+T2("beds")}</text></g></g>`}return g}
 const T2=k=>({beds:["beds","बेड","बेड"]})[k][LI];
 function map(pick,ld){MM={pick,ld};
  const ch=[["all",ZF===null],...FL5.map((_,i)=>[i,ZF===i&&!ZR])];
- return`<div class=stg id=stg><div class=cam id=cam><div class=bld id=bld>${floors3()}</div></div></div><div class=row><span><button class=sm onclick="rot(-30,0)">◀</button><button class=sm onclick="rot(30,0)">▶</button><button class=sm onclick="rot(0,-8)">▲</button><button class=sm onclick="rot(0,8)">▼</button></span><button class=sm onclick="rst()">⟲ ${t("rstv")}</button></div><div class=chips id=fch>${ch.map(c=>`<button class="chip2${c[1]?" on":""}" onclick="${c[0]=="all"?"rst()":"focF("+c[0]+")"}">${c[0]=="all"?t("fall"):FLT[LI][c[0]]}</button>`).join("")}</div><div id=rp>${rph()}</div><p class=lg><span class="bd v"></span>${t("vac")} <span class="bd p"></span>${t("pend")} <span class="bd o"></span>${t("occ")}</p>`}
+ return`<div class=stg id=stg><svg id=bld width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${floors3()}</svg></div><div class=row><span><button class=sm onclick="rot(-30,0)">◀</button><button class=sm onclick="rot(30,0)">▶</button><button class=sm onclick="rot(0,-8)">▲</button><button class=sm onclick="rot(0,8)">▼</button></span><button class=sm onclick="rst()">⟲ ${t("rstv")}</button></div><div class=chips id=fch>${ch.map(c=>`<button class="chip2${c[1]?" on":""}" onclick="${c[0]=="all"?"rst()":"focF("+c[0]+")"}">${c[0]=="all"?t("fall"):FLT[LI][c[0]]}</button>`).join("")}</div><div id=rp>${rph()}</div><p class=lg><span class="bd v"></span>${t("vac")} <span class="bd p"></span>${t("pend")} <span class="bd o"></span>${t("occ")}</p>`}
 function rph(){let h=`<p class=mu>${t("maphint")}</p>`;
  if(ZR){const r=R.find(q=>q[0]==ZR),f=DFL[ZR],rm=LY[f].R[ZR].b;
   h=`<div class=zb><b>${MM.ld?t("room")+" "+r[0]+" · ":""}${FD(r[0])}</b> · ${r[2]} ${T2("beds")} · ${rm[2]} × ${rm[3]} ft<div class=flat>${floorSvg(f,{flat:1,only:ZR,grid:1,vb:[rm[0]-1.3,rm[1]-1.3,rm[2]+2.6,rm[3]+2.6]})}</div><p class=mu style="margin:6px 0 0">${t("bedsz")}</p>${roomMedia(ZR,r)}</div>`}
  return h+(MM.ld?tp():"")}
-function view(){const s=$("#stg"),b=$("#bld"),c=$("#cam");if(!s||!b)return;s.style.setProperty("--u",VW.u+"px");b.style.transform=`rotateX(${VW.rx}deg) rotateY(${VW.ry}deg)`;
- const a=VW.rx*Math.PI/180,k=VW.ry*Math.PI/180,x=VW.fx*VW.u,y=VW.fy*VW.u,z=VW.fz*VW.u,x1=x*Math.cos(k)+z*Math.sin(k),z1=-x*Math.sin(k)+z*Math.cos(k),y2=y*Math.cos(a)-z1*Math.sin(a),z2=y*Math.sin(a)+z1*Math.cos(a);
- c.style.transform=`translate3d(${-x1}px,${-y2}px,${-z2}px)`}
+function view(){const s=$("#stg");if(!s)return;const w=s.clientWidth,h=s.clientHeight,u=VW.u,a=Math.abs(VW.rx)*Math.PI/180,k=VW.ry*Math.PI/180,ck=Math.cos(k),sk=Math.sin(k),sa=Math.sin(a),ca=Math.cos(a);
+ s.querySelectorAll(".gf").forEach(g=>{const f=+g.dataset.f,hh=f*GAP,X0=-15-VW.fx,Z0=-11.5-VW.fz;
+  const A=u*ck,B=-u*sa*sk,C=u*sk,D=u*sa*ck,E=w/2+u*(ck*X0+sk*Z0),Fy=h/2+u*sa*(-sk*X0+ck*Z0)-u*ca*(hh-VW.fh);
+  g.querySelector(".pl").setAttribute("transform",`matrix(${A} ${B} ${C} ${D} ${E} ${Fy})`.replace(/^/,""));
+  g.querySelectorAll(".slb").forEach((r,i)=>r.setAttribute("transform",`matrix(${A} ${B} ${C} ${D} ${E} ${Fy+u*ca*.18*(i+1)})`))})}
 const stgSz=()=>{const s=$("#stg");return{w:s?s.clientWidth:360,h:s?s.clientHeight:540}};
-const tOv=()=>{const s=stgSz();return{u:Math.max(5,Math.min(11,s.w/48)),rx:-42,ry:-28,fx:0,fy:0,fz:0}};
-const tFl=f=>{const s=stgSz();return{u:Math.min(30,.94*s.w/LPW,.88*s.h/(LPH*.87)),rx:-90,ry:0,fx:0,fy:(2-f)*GAP,fz:0}};
-const tRm=r=>{const f=DFL[r],b=LY[f].R[r].b,s=stgSz();return{u:Math.min(30,.9*s.w/b[2],.85*s.h/(b[3]*.87)),rx:-90,ry:0,fx:b[0]+b[2]/2-LPW/2,fy:(2-f)*GAP,fz:b[1]+b[3]/2-LPH/2}};
+const tOv=()=>{const s=stgSz();return{u:Math.max(4,Math.min(12,s.w/40,s.h/74)),rx:-42,ry:-28,fx:0,fh:2*GAP-3,fz:0}};
+const tFl=f=>{const s=stgSz();return{u:Math.min(30,.94*s.w/LPW,.88*s.h/(LPH*.87)),rx:-90,ry:0,fx:0,fh:f*GAP,fz:0}};
+const tRm=r=>{const f=DFL[r],b=LY[f].R[r].b,s=stgSz();return{u:Math.min(30,.9*s.w/b[2],.85*s.h/(b[3]*.87)),rx:-90,ry:0,fx:b[0]+b[2]/2-LPW/2,fh:f*GAP,fz:b[1]+b[3]/2-LPH/2}};
 function goView(T,ms){cancelAnimationFrame(anim);const A=Object.assign({},VW);A.ry=((A.ry+180)%360+360)%360-180;VW.ry=A.ry;const t0=performance.now();ms=ms||480;
- const step=n=>{const k=Math.min(1,(n-t0)/ms),q=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;for(const p of["u","rx","ry","fx","fy","fz"])VW[p]=A[p]+(T[p]-A[p])*q;view();if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+ const step=n=>{const k=Math.min(1,(n-t0)/ms),q=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;for(const p of["u","rx","ry","fx","fh","fz"])VW[p]=A[p]+(T[p]-A[p])*q;view();if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
 function fv(){document.querySelectorAll(".gf").forEach(g=>g.classList.toggle("hid",ZF!==null&&+g.dataset.f!==ZF));document.querySelectorAll(".rmg").forEach(x=>x.classList.toggle("zr",x.dataset.r==ZR));
  const c=$("#fch");if(c)c.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i==0?ZF===null:ZF===i-1&&!ZR))}
 function pn(){const p=$("#rp");if(p)p.innerHTML=rph()}
